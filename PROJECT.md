@@ -1,7 +1,8 @@
 # PROJECT.md
 
 Instructions for the AI authoring agent working in this project template.
-Read this before editing the wiki, the schema, or the MCP server.
+Claude Code and Codex should both read this before editing the wiki, the
+schema, or the MCP server.
 
 ## Repository layout
 
@@ -74,6 +75,12 @@ a schema change, explaining a query plan, summarizing data shape. The
 `chart` and `er_diagram` tools accept `save_to_wiki=true` to persist the
 rendered PNG into `wiki/shared/assets/` so a hand-authored page can embed it.
 
+Claude Code and Codex should prefer these MCP tools over ad hoc scripts when
+inspecting the project schema, generating schema documentation, or producing
+wiki-ready diagrams and charts. If the MCP server is not available in the
+current agent environment, state that limitation and use the DDL files as the
+fallback source of truth.
+
 ### When the schema changes
 
 After editing `schema/ddl/*.sql`:
@@ -92,3 +99,7 @@ After editing `schema/ddl/*.sql`:
   to the database for writes — schema and data changes go through migrations.
 - Don't introduce a markdown build step. The wiki is hand-authored HTML by
   design; the agent maintains it directly.
+- Don't assume Claude Code-specific commands, memory files, or MCP
+  configuration paths apply to Codex. When documenting agent setup, include
+  both Claude and Codex variants or describe the shared command/cwd values in
+  client-neutral terms.

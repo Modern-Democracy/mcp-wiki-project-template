@@ -13,7 +13,8 @@ A scaffolded software development project with:
   truth for the data model. The wiki's schema pages are generated from it.
 
 Read [`PROJECT.md`](./PROJECT.md) for the conventions the AI authoring
-agent follows when working in this template.
+agent follows when working in this template. The instructions are written
+for both Claude Code and Codex-style coding agents.
 
 ## Setup
 
@@ -40,8 +41,9 @@ cp config.example.toml config.toml
 # Edit config.toml: set database.url to your project DB connection string.
 ```
 
-Register the server with your MCP client. For Claude Desktop, add to
-`claude_desktop_config.json`:
+Register the server with your MCP client.
+
+For Claude Desktop, add to `claude_desktop_config.json`:
 
 ```json
 {
@@ -53,6 +55,19 @@ Register the server with your MCP client. For Claude Desktop, add to
   }
 }
 ```
+
+For Codex, register the same command and working directory in the Codex MCP
+configuration used by your environment:
+
+```toml
+[mcp_servers.project]
+command = "project-mcp"
+cwd = "/absolute/path/to/this/repo/mcp"
+```
+
+If your Codex environment exposes MCP servers through a workspace or app
+configuration instead of TOML, use the same values: command `project-mcp`
+and cwd `/absolute/path/to/this/repo/mcp`.
 
 ### Database
 
