@@ -1,0 +1,36 @@
+# Project MCP server configuration.
+# Copy to `config.toml` and adjust. The server also reads environment variables;
+# env vars override config file values.
+
+[database]
+# SQLAlchemy connection string. Examples:
+#   postgresql+psycopg://readonly_user:pw@localhost:5432/myapp_dev
+#   mysql+pymysql://readonly_user:pw@localhost:3306/myapp_dev
+#   sqlite:///./dev.db
+#
+# Recommended: connect as a role with SELECT-only privileges. The server also
+# rejects non-SELECT statements client-side, but defense in depth matters.
+url = "sqlite:///./dev.db"
+
+# Hard cap on rows returned from any query, regardless of LIMIT in SQL.
+max_rows = 1000
+
+# Per-query timeout in seconds.
+query_timeout_seconds = 10
+
+[paths]
+# Path to the canonical DDL directory (relative to repo root).
+ddl_dir = "../schema/ddl"
+
+# Path to the wiki root (for generate_schema_docs and --save-to-wiki renders).
+wiki_dir = "../wiki"
+
+[rendering]
+# matplotlib style. "default", "seaborn-v0_8-whitegrid", "ggplot", etc.
+chart_style = "seaborn-v0_8-whitegrid"
+
+# Default figure size in inches (width, height).
+figure_size = [8, 5]
+
+# DPI for rendered PNGs returned to the client.
+dpi = 120

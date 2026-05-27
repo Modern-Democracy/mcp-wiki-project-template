@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internal Wiki</title>
+  <link rel="stylesheet" href="../shared/css/wiki.css">
+</head>
+<body>
+<div class="wiki-shell">
+  <nav class="wiki-nav">
+    <a href="../index.html">← Wiki home</a>
+    <a href="../release/index.html">Release docs</a>
+  </nav>
+  <main class="wiki-main">
+    <header class="wiki-header">
+      <p class="wiki-eyebrow">Internal · development</p>
+      <h1>Internal Wiki <span class="wiki-badge">internal</span></h1>
+      <p class="wiki-meta">
+        Working documentation for the team building this project. Not
+        shipped with the release.
+      </p>
+    </header>
+
+    <section>
+      <h2>Sections</h2>
+      <ul class="wiki-cards">
+        <li>
+          <a href="./schema/index.html">Schema</a>
+          <p class="card-meta">
+            Auto-generated reference for every table in the database.
+            Source of truth: <code>schema/ddl/*.sql</code>.
+          </p>
+        </li>
+        <li>
+          <a href="./architecture.html">Architecture</a>
+          <p class="card-meta">
+            System diagrams, service boundaries, deployment topology.
+          </p>
+        </li>
+        <li>
+          <a href="./decisions.html">Decision records</a>
+          <p class="card-meta">
+            Chronological log of architectural and design decisions
+            with rationale.
+          </p>
+        </li>
+        <li>
+          <a href="./runbooks.html">Runbooks</a>
+          <p class="card-meta">
+            Operational procedures: deployment, on-call, incident response.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How this wiki is maintained</h2>
+      <p>
+        The AI authoring agent owns wiki structure and content. When the
+        schema changes, the agent regenerates the schema section by calling
+        the project MCP server's <code>generate_schema_docs</code> tool.
+        Narrative pages — architecture, decisions, runbooks — are
+        hand-authored alongside code changes.
+      </p>
+      <p>
+        Internal-only content lives here. Anything intended for the shipped
+        release lives under <a href="../release/">/release/</a>.
+      </p>
+    </section>
+
+    <footer class="wiki-footer">
+      <p>Source of truth for project conventions: <code>PROJECT.md</code> at the repository root.</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

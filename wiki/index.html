@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Wiki</title>
+  <link rel="stylesheet" href="./shared/css/wiki.css">
+</head>
+<body>
+<div class="wiki-shell">
+  <main class="wiki-main">
+    <header class="wiki-header">
+      <p class="wiki-eyebrow">Project documentation</p>
+      <h1>Project Wiki</h1>
+      <p class="wiki-meta">Two views of the same project. Choose your audience.</p>
+    </header>
+
+    <ul class="wiki-cards">
+      <li>
+        <a href="./internal/index.html">Internal wiki</a>
+        <p class="card-meta">
+          Development docs, schema reference, architecture notes,
+          decision records. Not shipped with the application.
+        </p>
+      </li>
+      <li>
+        <a href="./release/index.html">Release docs</a>
+        <p class="card-meta">
+          User-facing documentation shipped with the application.
+          Reviewed for accuracy and tone before release.
+        </p>
+      </li>
+    </ul>
+
+    <footer class="wiki-footer">
+      <p>This wiki is maintained by the AI authoring agent. See
+         <code>PROJECT.md</code> at the repository root for the authoring
+         conventions and the source-of-truth rules.</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

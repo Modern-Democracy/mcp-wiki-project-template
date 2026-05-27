@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# MCP server config (contains DB credentials)
+mcp/config.toml
+
+# Local DB files
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Generated wiki assets (regenerated from MCP renders)
+wiki/shared/assets/chart-*.png
+wiki/shared/assets/er-diagram-*.png

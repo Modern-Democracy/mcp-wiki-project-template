@@ -1,0 +1,282 @@
+/* ============================================================
+   Project wiki — shared stylesheet
+   Used by both internal/ and release/ pages.
+
+   Design intent: refined-minimal, editorial. Optimized for long-form
+   technical reading. Single accent color, generous whitespace, no
+   decorative chrome. Customize via the :root variables below.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap');
+
+:root {
+  /* Palette */
+  --wiki-bg:           #fbfaf7;
+  --wiki-surface:      #ffffff;
+  --wiki-text:         #1a1a1a;
+  --wiki-text-muted:   #6b6b6b;
+  --wiki-text-faint:   #999999;
+  --wiki-border:       #e5e2dc;
+  --wiki-border-strong:#cfcac0;
+  --wiki-accent:       #a85a1f;       /* warm ochre */
+  --wiki-accent-bg:    #fdf4ec;
+  --wiki-code-bg:      #f4f1ec;
+  --wiki-autogen-bg:   #fff8e6;
+  --wiki-autogen-text: #7a5800;
+
+  /* Typography */
+  --wiki-font-display: 'IBM Plex Serif', Georgia, serif;
+  --wiki-font-body:    'IBM Plex Sans', -apple-system, system-ui, sans-serif;
+  --wiki-font-mono:    'IBM Plex Mono', 'SF Mono', Menlo, monospace;
+
+  /* Scale */
+  --wiki-size-1: 2.25rem;
+  --wiki-size-2: 1.5rem;
+  --wiki-size-3: 1.125rem;
+  --wiki-size-body: 1rem;
+  --wiki-size-small: 0.875rem;
+  --wiki-size-xs: 0.75rem;
+
+  /* Layout */
+  --wiki-content-width: 52rem;
+  --wiki-gutter: 2rem;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--wiki-bg);
+  color: var(--wiki-text);
+  font-family: var(--wiki-font-body);
+  font-size: var(--wiki-size-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.wiki-shell {
+  max-width: var(--wiki-content-width);
+  margin: 0 auto;
+  padding: 3rem var(--wiki-gutter) 6rem;
+}
+
+/* ---------- Navigation ---------- */
+.wiki-nav {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--wiki-border);
+  font-size: var(--wiki-size-small);
+  font-family: var(--wiki-font-mono);
+  letter-spacing: 0.02em;
+}
+
+.wiki-nav a {
+  color: var(--wiki-text-muted);
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+.wiki-nav a:hover { color: var(--wiki-accent); }
+
+/* ---------- Header ---------- */
+.wiki-header { margin-bottom: 3rem; }
+
+.wiki-eyebrow {
+  font-family: var(--wiki-font-mono);
+  font-size: var(--wiki-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--wiki-accent);
+  margin: 0 0 0.75rem 0;
+}
+
+.wiki-header h1 {
+  font-family: var(--wiki-font-display);
+  font-size: var(--wiki-size-1);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 0.75rem 0;
+  letter-spacing: -0.01em;
+}
+
+.wiki-header h1 code {
+  background: none;
+  padding: 0;
+  font-family: var(--wiki-font-mono);
+  font-size: 0.92em;
+}
+
+.wiki-meta {
+  font-size: var(--wiki-size-small);
+  color: var(--wiki-text-muted);
+  margin: 0;
+}
+
+/* ---------- Sections ---------- */
+.wiki-main h2 {
+  font-family: var(--wiki-font-display);
+  font-size: var(--wiki-size-2);
+  font-weight: 600;
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--wiki-border);
+  letter-spacing: -0.005em;
+}
+
+.wiki-main h3 {
+  font-family: var(--wiki-font-body);
+  font-size: var(--wiki-size-3);
+  font-weight: 600;
+  margin: 2rem 0 0.75rem;
+}
+
+.wiki-main p, .wiki-main li { line-height: 1.7; }
+
+.wiki-main a {
+  color: var(--wiki-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 120ms ease;
+}
+
+.wiki-main a:hover { border-bottom-color: var(--wiki-accent); }
+
+/* ---------- Code ---------- */
+code {
+  font-family: var(--wiki-font-mono);
+  font-size: 0.92em;
+  background: var(--wiki-code-bg);
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+  color: var(--wiki-text);
+}
+
+pre {
+  background: var(--wiki-code-bg);
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: var(--wiki-size-small);
+  line-height: 1.5;
+  border-left: 3px solid var(--wiki-border-strong);
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* ---------- Tables (general + schema) ---------- */
+table.schema-table, table.wiki-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 2rem;
+  font-size: var(--wiki-size-small);
+  background: var(--wiki-surface);
+  border: 1px solid var(--wiki-border);
+}
+
+table.schema-table th, table.wiki-table th {
+  font-family: var(--wiki-font-mono);
+  font-size: var(--wiki-size-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--wiki-text-muted);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  background: var(--wiki-bg);
+  border-bottom: 1px solid var(--wiki-border-strong);
+}
+
+table.schema-table td, table.wiki-table td {
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--wiki-border);
+  vertical-align: top;
+}
+
+table.schema-table tr:last-child td,
+table.wiki-table tr:last-child td { border-bottom: none; }
+
+table.schema-table td.center, table.wiki-table td.center { text-align: center; }
+
+table.schema-table code { background: none; padding: 0; font-size: 0.95em; }
+
+/* ---------- Cards / lists ---------- */
+.wiki-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+  list-style: none;
+  padding: 0;
+}
+
+.wiki-cards li {
+  background: var(--wiki-surface);
+  border: 1px solid var(--wiki-border);
+  padding: 1.25rem;
+  border-radius: 4px;
+  transition: border-color 120ms ease;
+}
+
+.wiki-cards li:hover { border-color: var(--wiki-accent); }
+
+.wiki-cards a {
+  display: block;
+  color: var(--wiki-text);
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.wiki-cards .card-meta {
+  color: var(--wiki-text-muted);
+  font-size: var(--wiki-size-small);
+}
+
+/* ---------- Auto-generated banner ---------- */
+.wiki-autogen-banner {
+  background: var(--wiki-autogen-bg);
+  color: var(--wiki-autogen-text);
+  padding: 0.5rem 0.85rem;
+  font-size: var(--wiki-size-xs);
+  font-family: var(--wiki-font-mono);
+  border-radius: 3px;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Footer ---------- */
+.wiki-footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--wiki-border);
+  font-size: var(--wiki-size-small);
+  color: var(--wiki-text-faint);
+}
+
+.wiki-footer code {
+  background: none;
+  font-size: 0.9em;
+  color: var(--wiki-text-muted);
+}
+
+/* ---------- Internal-only badge ---------- */
+.wiki-badge {
+  display: inline-block;
+  font-family: var(--wiki-font-mono);
+  font-size: var(--wiki-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.2em 0.6em;
+  border-radius: 2px;
+  background: var(--wiki-accent-bg);
+  color: var(--wiki-accent);
+  vertical-align: middle;
+  margin-left: 0.6rem;
+}
